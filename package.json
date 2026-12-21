@@ -1,0 +1,73 @@
+{
+  "name": "blattwerk",
+  "productName": "Blattwerk",
+  "version": "1.0.0",
+  "description": "PDF-Editor für macOS",
+  "author": "Phoenix",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "bundle": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "dist": "node build.mjs && electron-builder --mac dmg --arm64",
+    "dist:win": "node build.mjs && electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "de.blattwerk.pdf",
+    "productName": "Blattwerk",
+    "files": [
+      "main.js",
+      "preload.js",
+      "dist/**"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "target": "dmg",
+      "fileAssociations": [
+        {
+          "ext": "pdf",
+          "name": "Blattwerk.PDF",
+          "role": "Editor",
+          "rank": "Alternate",
+          "description": "PDF-Dokument"
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "installerLanguages": [
+        "de_DE",
+        "en_US"
+      ],
+      "artifactName": "Blattwerk-Setup-${version}.exe",
+      "shortcutName": "Blattwerk",
+      "createDesktopShortcut": true,
+      "include": "build/installer.nsh"
+    },
+    "publish": null
+  },
+  "devDependencies": {
+    "electron": "^45.3.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  }
+}

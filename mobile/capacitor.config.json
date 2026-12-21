@@ -1,0 +1,7 @@
+{
+  "appId": "de.blattwerk.pdf",
+  "appName": "Blattwerk",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" }
+}

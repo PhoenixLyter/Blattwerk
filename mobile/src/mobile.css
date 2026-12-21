@@ -1,0 +1,88 @@
+/* Blattwerk mobil – Ergänzungen zur Basis (style.css) für Handy und Tablet */
+html, body { height: 100%; }
+body.mobile { height: 100dvh; font-size: 14px; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; touch-action: manipulation;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); background: var(--panel); }
+.mobile main { position: relative; background: var(--bg); }
+.mobile button { min-height: 36px; }
+.mobile button.ic { min-width: 42px; min-height: 42px; font-size: 20px; }
+.mobile svg.i { width: 22px; height: 22px; vertical-align: -5px; }
+#top input, #ctx input, #ctx select, #findbar input, #menu input, #modal input { font-size: 16px; min-height: 36px; }
+
+#top { display: flex; align-items: center; gap: 2px; padding: 3px 6px; background: var(--panel); border-bottom: 1px solid var(--line); min-height: 50px; }
+#docTitle { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 15px; padding: 0 6px; }
+body.dirty #docTitle::after { content: " •"; color: var(--acc); }
+body:not(.has-doc) #top [data-cmd="undo"], body:not(.has-doc) #top [data-cmd="redo"], body:not(.has-doc) #top [data-cmd="save"], body:not(.has-doc) #top [data-cmd="drawer"] { visibility: hidden; }
+
+#findbar { display: none; align-items: center; gap: 4px; padding: 5px 8px; background: var(--panel); border-bottom: 1px solid var(--line); }
+body.finding #findbar { display: flex; }
+#findbar #find { flex: 1; max-width: none; min-width: 0; }
+#findbar #findLbl { font-size: 12px; min-width: 62px; text-align: right; }
+
+/* Seitenübersicht: auf dem Handy als Schublade, auf dem Tablet angedockt */
+.mobile #side { position: absolute; z-index: 30; top: 0; bottom: 0; left: 0; width: 178px; transform: translateX(-102%); transition: transform .18s ease; box-shadow: 4px 0 18px rgba(0,0,0,.25); }
+body.drawer-open #side { transform: none; }
+#scrim { display: none; position: absolute; inset: 0; z-index: 25; background: rgba(0,0,0,.35); border: 0; border-radius: 0; min-height: 0; }
+body.drawer-open #scrim { display: block; }
+.mobile #sideBar { flex-wrap: wrap; justify-content: flex-start; gap: 0; padding: 2px; }
+.mobile #sideBar button.ic { min-width: 43px; }
+.mobile #thumbs { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: 20px; }
+.mobile .thumb { position: relative; }
+.thumb .chk { position: absolute; top: 2px; right: 0; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--acc); background: var(--panel); box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.thumb.sel .chk { background: var(--acc); }
+.thumb.sel .chk::after { content: ""; position: absolute; left: 9px; top: 5px; width: 7px; height: 12px; border: solid var(--onacc); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+@media (min-width: 760px) {
+  .mobile #side { position: static; transform: none; box-shadow: none; display: none; }
+  body.drawer-open #side { display: flex; }
+  body.drawer-open #scrim { display: none; }
+}
+
+.mobile #view { touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.mobile #pages { padding: 8px; gap: 10px; will-change: transform; }
+.mobile .page > svg.ov [data-i], .mobile .page > svg.ov .hnd { touch-action: none; }
+body.mobile.drawing .page > svg.ov { touch-action: none; }
+.mobile #welcome { padding: 24px; text-align: center; }
+.mobile #welcome p { max-width: 280px; margin: 0 0 6px; line-height: 1.4; }
+.mobile button.big { min-height: 48px; font-size: 16px; padding: 10px 26px; }
+
+#pageBadge { display: none; position: absolute; right: 10px; bottom: 10px; z-index: 10; align-items: center; padding: 0 10px 0 4px; font-size: 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 1px 5px rgba(0,0,0,.2); }
+body.has-doc #pageBadge { display: flex; }
+.mobile #pageNo { width: 40px; min-height: 28px; padding: 0; border: 0; background: transparent; text-align: right; font-size: 13px; -moz-appearance: textfield; appearance: textfield; }
+.mobile #pageNo::-webkit-outer-spin-button, .mobile #pageNo::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Eigenschaften des aktiven Werkzeugs bzw. der Auswahl */
+#ctx { display: none; align-items: center; gap: 8px; padding: 6px 10px; background: var(--panel); border-top: 1px solid var(--line); overflow-x: auto; white-space: nowrap; }
+body.has-doc.drawing #ctx, body.has-doc.has-sel #ctx { display: flex; }
+#ctx .grow { flex: 1; }
+#ctx button { border-color: var(--line); flex: none; }
+#ctx input[type=color] { width: 40px; height: 36px; flex: none; }
+#ctx #pSize { width: 62px; }
+#ctx .p-text, #ctx .only-sel, #ctx .only-seltext, #ctx .only-draw { display: none; }
+body.tool-text #ctx .p-text, body.tool-edittext #ctx .p-text, body.sel-text #ctx .p-text { display: inline-block; }
+body.tool-text #ctx .p-stroke, body.tool-edittext #ctx .p-stroke, body.tool-note #ctx .p-stroke, body.tool-hl #ctx .p-stroke, body.tool-white #ctx .p-stroke, body.tool-place #ctx .p-stroke, body.sel-text #ctx .p-stroke { display: none; }
+body.tool-white #ctx #pColor, body.tool-place #ctx #pColor { display: none; }
+body.has-sel #ctx .only-sel { display: inline-block; }
+body.sel-text #ctx .only-seltext { display: inline-block; }
+body.drawing #ctx .only-draw { display: inline-block; }
+
+/* Werkzeugleiste unten */
+#tools { display: none; gap: 2px; overflow-x: auto; overflow-y: hidden; background: var(--panel); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+#tools::-webkit-scrollbar { display: none; }
+body.has-doc #tools { display: flex; }
+#tools button { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 62px; min-height: 50px; padding: 4px 6px; font-size: 10.5px; font-weight: 500; }
+#tools button svg.i { width: 23px; height: 23px; }
+body:not(.has-doc) main { padding-bottom: env(safe-area-inset-bottom); }
+
+#menu { position: absolute; z-index: 60; top: calc(env(safe-area-inset-top) + 52px); right: calc(env(safe-area-inset-right) + 6px); display: flex; flex-direction: column; min-width: 250px; max-height: 76vh; overflow: auto; padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 34px rgba(0,0,0,.35); }
+#menu[hidden] { display: none; }
+#menu > button { text-align: left; padding: 11px 12px; font-size: 15px; min-height: 44px; }
+#menu hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+#menu .zoomrow { display: flex; align-items: center; gap: 4px; padding: 2px 4px; }
+#menu .zoomrow #zoomLbl { min-width: 56px; }
+body:not(.has-doc) #menu > button:not([data-cmd="open"]), body:not(.has-doc) #menu hr, body:not(.has-doc) #menu .zoomrow { display: none; }
+
+.mobile #toast { bottom: calc(env(safe-area-inset-bottom) + 132px); max-width: 88%; text-align: center; font-size: 14px; }
+.mobile #modal .box { min-width: 0; width: min(92vw, 620px); max-height: 86dvh; overflow: auto; padding: 16px; }
+.mobile #modal .row { flex-wrap: wrap; }
+.mobile #modal .row button { min-height: 42px; flex: 1 1 auto; }
+.mobile #sigPad { width: 100% !important; height: auto !important; aspect-ratio: 2.8; }
+.mobile #editor { font-size: 16px; }

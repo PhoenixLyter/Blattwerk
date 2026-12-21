@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self' data: blob:; connect-src 'self' data: blob:">
+<title>Blattwerk</title>
+<link rel="stylesheet" href="pdf_viewer.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <div class="grp">
+    <button data-cmd="open" title="Öffnen (⌘O)">Öffnen</button>
+    <button data-cmd="save" title="Sichern (⌘S)">Sichern</button>
+    <button data-cmd="undo" title="Widerrufen (⌘Z)" class="ic"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4L4 7l3 3"/><path d="M4 7h6.5a3.75 3.75 0 0 1 0 7.5H7"/></svg></button>
+    <button data-cmd="redo" title="Wiederholen (⇧⌘Z)" class="ic"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4l3 3-3 3"/><path d="M14 7H7.5a3.75 3.75 0 0 0 0 7.5H11"/></svg></button>
+  </div>
+  <div class="grp tools">
+    <button data-tool="select" class="on" title="Auswählen, verschieben, Text kopieren (Esc)">Auswahl</button>
+    <button data-tool="hl" title="Bereich farbig markieren">Markieren</button>
+    <button data-tool="text" title="Neuen Text auf die Seite setzen">Text</button>
+    <button data-tool="note" title="Notiz anheften">Notiz</button>
+    <button data-tool="ink" title="Freihand zeichnen">Stift</button>
+    <button data-tool="rect" class="ic" title="Rechteck"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="5" width="12" height="8" rx="1"/></svg></button>
+    <button data-tool="ellipse" class="ic" title="Ellipse"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><ellipse cx="9" cy="9" rx="6" ry="4.5"/></svg></button>
+    <button data-tool="line" class="ic" title="Linie"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14L14 4"/></svg></button>
+    <button data-tool="arrow" class="ic" title="Pfeil"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14L14 4"/><path d="M8.5 4H14v5.5"/></svg></button>
+    <button data-tool="white" title="Bereich weiß abdecken – beim Sichern kann der Inhalt darunter endgültig entfernt werden">Abdecken</button>
+  </div>
+  <div class="grp tools">
+    <button data-tool="edittext" title="Vorhandenen Text anklicken und ändern (der alte Text wird überdeckt, bleibt aber im PDF)">Text bearbeiten</button>
+    <button data-cmd="image" title="Bild einfügen">Bild</button>
+    <button data-cmd="sign" title="Unterschrift zeichnen oder laden">Unterschrift</button>
+  </div>
+  <div class="grp props">
+    <input type="color" id="pColor" value="#ffd60a" title="Farbe">
+    <select id="pWidth" title="Strichstärke"><option value="1">1 pt</option><option value="2" selected>2 pt</option><option value="4">4 pt</option><option value="8">8 pt</option></select>
+    <select id="pFont" title="Schrift"><option value="helv">Helvetica</option><option value="times">Times</option><option value="cour">Courier</option></select>
+    <input type="number" id="pSize" value="12" min="4" max="144" title="Schriftgröße">
+  </div>
+  <div class="grp">
+    <button data-cmd="zoom-out" class="ic" title="Verkleinern">−</button>
+    <span id="zoomLbl">100 %</span>
+    <button data-cmd="zoom-in" class="ic" title="Vergrößern">+</button>
+    <button data-cmd="zoom-fit" title="Seitenbreite">Breite</button>
+  </div>
+  <div class="grp">
+    <input type="number" id="pageNo" min="1" value="1" title="Seite"><span id="pageCnt">/ 0</span>
+  </div>
+  <div class="grp grow">
+    <input type="search" id="find" placeholder="Suchen …"><span id="findLbl"></span>
+  </div>
+</header>
+<main>
+  <aside id="side">
+    <div id="sideBar">
+      <button data-cmd="rotate-l" class="ic" title="Links drehen"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 3.5v4h4"/><path d="M4 7.5a5.5 5.5 0 1 1-.3 4"/></svg></button>
+      <button data-cmd="rotate-r" class="ic" title="Rechts drehen"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 3.5v4h-4"/><path d="M14 7.5a5.5 5.5 0 1 0 .3 4"/></svg></button>
+      <button data-cmd="insert-pdf" class="ic" title="PDF einfügen"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 4v10M4 9h10"/></svg></button>
+      <button data-cmd="extract" class="ic" title="Ausgewählte Seiten exportieren"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 11.5V3M5.5 6.5L9 3l3.5 3.5"/><path d="M4 11.5V15h10v-3.5"/></svg></button>
+      <button data-cmd="delete-pages" class="ic" title="Ausgewählte Seiten löschen"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 5.5h11M7 5.5V3.5h4v2"/><path d="M5 5.5l.7 9.5h6.6l.7-9.5"/></svg></button>
+    </div>
+    <div id="thumbs"></div>
+  </aside>
+  <section id="view">
+    <div id="welcome">
+      <div class="logo">Blattwerk</div>
+      <p>PDF hierher ziehen oder</p>
+      <button data-cmd="open" class="big">PDF öffnen …</button>
+    </div>
+    <div id="pages"></div>
+  </section>
+</main>
+<div id="modal" hidden><div class="box"><h3 id="mTitle"></h3><div id="mBody"></div><div class="row" id="mBtns"></div></div></div>
+<div id="toast" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

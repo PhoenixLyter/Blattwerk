@@ -1,0 +1,20 @@
+{
+  "name": "blattwerk-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blattwerk – PDF-Editor für Android und iOS (Capacitor)",
+  "scripts": {
+    "build": "node ../build-mobile.mjs && cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/filesystem": "^8.1.5",
+    "@capacitor/ios": "^8.6.2",
+    "@capacitor/share": "^8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.2"
+  }
+}

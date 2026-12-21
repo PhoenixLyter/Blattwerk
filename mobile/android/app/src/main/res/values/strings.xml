@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Blattwerk</string>
+    <string name="title_activity_main">Blattwerk</string>
+    <string name="package_name">de.blattwerk.pdf</string>
+    <string name="custom_url_scheme">de.blattwerk.pdf</string>
+</resources>

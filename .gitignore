@@ -1,0 +1,22 @@
+# Abhängigkeiten und Bauergebnisse
+node_modules/
+dist/
+release/
+mobile/www/
+mobile/android/**/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/App/App/public/
+mobile/ios/DerivedData/
+xcuserdata/
+
+# Signaturschlüssel gehören nie ins Repository
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+keystore.properties
+.env*
+
+.DS_Store
+*.log

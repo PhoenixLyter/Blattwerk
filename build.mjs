@@ -1,0 +1,13 @@
+import { build } from 'esbuild';
+import { cpSync, mkdirSync, rmSync } from 'node:fs';
+rmSync('dist', { recursive: true, force: true });
+mkdirSync('dist', { recursive: true });
+await build({ entryPoints: ['src/app.js'], bundle: true, format: 'esm', platform: 'browser', target: 'chrome130', outfile: 'dist/app.js', minify: false, logLevel: 'warning' });
+const p = 'node_modules/pdfjs-dist/';
+cpSync(p + 'build/pdf.worker.min.mjs', 'dist/pdf.worker.min.mjs');
+cpSync(p + 'web/pdf_viewer.css', 'dist/pdf_viewer.css');
+for (const d of ['cmaps', 'standard_fonts', 'wasm', 'iccs']) cpSync(p + d, 'dist/' + d, { recursive: true });
+cpSync(p + 'web/images', 'dist/images', { recursive: true });
+cpSync('src/index.html', 'dist/index.html');
+cpSync('src/style.css', 'dist/style.css');
+console.log('bundle ok');
