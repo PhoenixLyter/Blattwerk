@@ -28,9 +28,11 @@ Die gebaute App ist nicht signiert. Der Mac fragt deshalb beim ersten Start nach
 
 ```
 npm install
-node build-mobile.mjs
 cd mobile
 npm install
+cd ..
+node build-mobile.mjs
+cd mobile
 npx cap sync
 ```
 
