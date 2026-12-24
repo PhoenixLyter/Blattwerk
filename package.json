@@ -4,7 +4,6 @@
   "version": "1.0.0",
   "description": "PDF-Editor für macOS",
   "author": "Phoenix",
-  "license": "MIT",
   "main": "main.js",
   "scripts": {
     "bundle": "node build.mjs",
